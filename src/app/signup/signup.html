@@ -1,0 +1,73 @@
+<div class="flex-1 p-6 bg-[#0e1525] text-gray-100 min-h-screen overflow-y-auto flex justify-center items-center">
+  <form (ngSubmit)="onSubmit()" class="bg-[#1a2236] p-8 rounded-2xl shadow-lg w-full max-w-md space-y-5">
+    <h2 class="text-3xl font-semibold text-center text-white">Signup</h2>
+
+    <!-- Full Name -->
+    <div>
+      <label class="block text-gray-300 mb-1">Full Name</label>
+      <input type="text" [(ngModel)]="user.name" name="name" required
+        class="w-full bg-[#0e1525] border border-gray-700 rounded-lg p-2 text-white focus:ring focus:ring-blue-500 focus:border-blue-500"
+        placeholder="Enter your full name" />
+    </div>
+
+    <!-- Nickname -->
+    <div>
+      <label class="block text-gray-300 mb-1">Nickname</label>
+      <input type="text" [(ngModel)]="user.nickname" name="nickname" required
+        class="w-full bg-[#0e1525] border border-gray-700 rounded-lg p-2 text-white focus:ring focus:ring-blue-500 focus:border-blue-500"
+        placeholder="Enter your nickname" />
+    </div>
+
+    <!-- Email -->
+    <div>
+      <label class="block text-gray-300 mb-1">Email</label>
+      <input type="email" [(ngModel)]="user.email" name="email" required
+        class="w-full bg-[#0e1525] border border-gray-700 rounded-lg p-2 text-white focus:ring focus:ring-blue-500 focus:border-blue-500"
+        placeholder="Enter your email" />
+    </div>
+
+    <!-- Password -->
+    <div>
+      <label class="block text-gray-300 mb-1">Password</label>
+      <input type="password" [(ngModel)]="user.password" name="password" required minlength="6"
+        class="w-full bg-[#0e1525] border border-gray-700 rounded-lg p-2 text-white focus:ring focus:ring-blue-500 focus:border-blue-500"
+        placeholder="Enter your password" />
+    </div>
+
+    <!-- Provider -->
+    <div>
+      <label class="block text-gray-300 mb-1">Provider</label>
+      <input type="text" [(ngModel)]="user.provider" name="provider" placeholder="e.g. Google / Gmail"
+        class="w-full bg-[#0e1525] border border-gray-700 rounded-lg p-2 text-white focus:ring focus:ring-blue-500 focus:border-blue-500" />
+    </div>
+
+    <!-- Tenant -->
+    <div>
+      <label class="block text-gray-300 mb-1">Tenant</label>
+      <input type="text" [(ngModel)]="user.tenant" name="tenant" placeholder="e.g. dev-6psjd39 (us)"
+        class="w-full bg-[#0e1525] border border-gray-700 rounded-lg p-2 text-white focus:ring focus:ring-blue-500 focus:border-blue-500" />
+    </div>
+
+    <!-- Image Upload -->
+    <div>
+      <label class="block text-gray-300 mb-1">Profile Image</label>
+      <input type="file" (change)="onFileSelected($event)" accept="image/*"
+        class="w-full text-gray-300 bg-[#0e1525] border border-gray-700 rounded-lg p-2 cursor-pointer" />
+    </div>
+    <p class="text-center text-sm text-gray-400 mt-4">
+      You have an account?
+      <a routerLink="/login" class="text-blue-400 hover:text-blue-500">Login</a>
+    </p>
+
+    <!-- Preview (optional) -->
+    <div *ngIf="preview" class="text-center mt-3">
+      <img [src]="preview" alt="Preview" class="w-24 h-24 rounded-full mx-auto border border-gray-600" />
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">
+      Signup
+    </button>
+  </form>
+
+</div>

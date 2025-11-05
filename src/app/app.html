@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Getting Started</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Dark Mode Config -->
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+    };
+  </script>
+</head>
+
+<body class="bg-gray-50 dark:bg-[#0e1525] text-gray-900 dark:text-gray-100 font-sans">
+  <!-- Navbar -->
+  <nav class="bg-[#1a2332] text-white fixed w-full top-0 left-0 border-b border-gray-800 z-50">
+    <div class="flex justify-between items-center px-6 py-2">
+      <!-- Left Section -->
+      <div class="flex items-center space-x-3">
+        <img src="./images/logo.png" alt="Logo" class="h-10 w-10 rounded-full border border-gray-700" />
+        <img src="https://flagcdn.com/in.svg" alt="India Flag" class="w-5 h-5 rounded-sm" />
+        <div>
+          <p class="font-medium text-sm">Milan Panja</p>
+          <span class="bg-blue-600 text-white text-xs px-2 py-0.5 rounded font-semibold">DEVELOPMENT</span>
+        </div>
+      </div>
+
+      <!-- Right Section -->
+      <div class="flex items-center space-x-4">
+        <div class="flex justify-center space-x-6 mt-1">
+          <!-- GitHub -->
+          <a href="https://github.com/milanpanja" target="_blank"
+            class="text-blue-400 text-xl cursor-pointer hover:scale-110 hover:text-blue-500 transition-transform">
+            <i class="fa-brands fa-github"></i>
+          </a>
+
+          <!-- LinkedIn -->
+          <a href="https://www.linkedin.com/in/milan-panja-16b43a25b/" target="_blank"
+            class="text-blue-400 text-xl cursor-pointer hover:scale-110 hover:text-blue-500 transition-transform">
+            <i class="fa-brands fa-linkedin"></i>
+          </a>
+
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/_mr._mp_/" target="_blank"
+            class="text-pink-400 text-xl cursor-pointer hover:scale-110 hover:text-pink-500 transition-transform">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+
+          <!-- Facebook -->
+          <a href="https://www.facebook.com/your-profile" target="_blank"
+            class="text-blue-500 text-xl cursor-pointer hover:scale-110 hover:text-blue-600 transition-transform">
+            <i class="fa-brands fa-facebook"></i>
+          </a>
+        </div>
+
+       
+
+
+
+        <input type="text" [(ngModel)]="searchTerm" placeholder="Search..."
+          class="px-3 py-1 rounded border border-gray-700 bg-transparent text-sm" />
+
+        <!-- Search Results -->
+        <div *ngIf="filteredData.length > 0" class="absolute left-0 w-full mt-2 bg-gray-800 rounded shadow-lg z-10">
+          <div *ngFor="let item of filteredData"
+            class="px-3 py-2 border-b border-gray-700 hover:bg-gray-700 cursor-pointer" (click)="openLink(item.link)">
+            {{ item.title }}
+          </div>
+        </div>
+
+
+
+        <button class="text-gray-200 hover:text-blue-400">
+          <i class="fa-solid fa-bell text-green-500 "></i>
+
+        </button>
+
+        <!-- Profile Dropdown -->
+        <!-- Profile -->
+        <div class="relative">
+          <button id="profileBtn" class="flex items-center space-x-2 focus:outline-none"
+            (click)="toggleProfileDropdown($event)">
+
+            <img class="w-8 h-8 rounded-full" src="./images/img2.jpg" alt="Profile">
+          </button>
+
+          <!-- Dropdown -->
+          <div *ngIf="showDropdown" id="profileDropdown"
+            class=" absolute right-0 mt-2 w-56 bg-gray-900 border rounded shadow-lg p-4">
+            <div class="flex items-center space-x-2 mb-3">
+              <img class="w-10 h-10 rounded-full" src="./images/img2.jpg" alt="Profile">
+              <div>
+                <p class="font-semibold text-white">Milan Panja</p>
+                <p class="text-sm text-gray-400">milan62@gmail.com</p>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="relative inline-block text-left">
+                <button onclick="document.getElementById('themeDropdown').classList.toggle('hidden')"
+                  class="w-full text-left px-3 py-2 hover:bg-gray-700 hover:text-blue-500 rounded flex items-center justify-between text-white">
+                  Theme
+
+                  <i class="fas fa-chevron-down text-xs space-x-4"></i>
+
+                </button>
+
+                <div id="themeDropdown"
+                  class="hidden absolute left-0 mt-1 w-40 bg-white dark:bg-gray-800 border rounded shadow-lg z-10">
+                  <button id="lightTheme"
+                    class="block w-full text-left px-3 py-2 hover:bg-gray-200 hover:text-blue-500 dark:hover:bg-gray-700">
+                    <i class="fa-solid fa-sun text-yellow-400 "></i> Light
+                  </button>
+                  <button id="darkTheme"
+                    class="block w-full text-left px-3 py-2 hover:bg-gray-200 hover:text-blue-500 dark:hover:bg-gray-700">
+                    <i class="fa-solid fa-moon text-gray-400 "></i> Dark
+                  </button>
+                </div>
+              </div>
+
+              <button class="w-full text-left px-3 py-2 hover:bg-gray-700 rounded text-white hover:text-blue-500"
+                [ngClass]="{ 'text-blue-500 font-bold': activeTab === 'profile-dropdown' }"
+                (click)="activeTab='profile-dropdown'">Your
+                profile</button>
+              <button class="w-full text-left px-3 py-2 text-red-700 hover:bg-gray-700 hover:text-blue-500 rounded">Log
+                out</button>
+            </div>
+          </div>
+        </div>
+
+         <div >
+          <a routerLink="login" class="text-blue-600 px-4 py-2  hover:text-blue-700 transition-transform">
+            Login
+          </a>
+          <a routerLink="signup"  class="text-green-600 px-4 py-2  hover:text-green-700 transition-transform">
+            Signup
+          </a>
+        </div>
+        
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sidebar + Main -->
+  <div class="flex pt-16">
+    <!-- Sidebar -->
+    <aside class="w-64 h-screen bg-[#0f172a] border-r border-gray-800 p-4 text-gray-100">
+      <nav class="space-y-2">
+        <button class="block px-3 py-2 rounded hover:bg-gray-800 hover:text-blue-400"
+          [ngClass]="{ 'text-blue-500 font-bold': activeTab === 'dashboard' }" (click)="activeTab='dashboard'">My
+          Dashboard</button>
+        <button class="block px-3 py-2 rounded hover:bg-gray-800 hover:text-blue-400"
+          [ngClass]="{'text-blue-500 font-bold': activeTab === 'getting-started'}"
+          (click)="activeTab = 'getting-started'">My Tasks</button>
+        <button class="block px-3 py-2 rounded hover:bg-gray-800 hover:text-blue-400"
+          [ngClass]="{'text-blue-500 font-bold': activeTab === 'activity'}"
+          (click)="activeTab = 'activity'">Activity</button>
+
+        <div>
+          <button onclick="document.getElementById('apps-submenu').classList.toggle('hidden')"
+            class="w-full flex items-center justify-between px-3 py-2 rounded hover:bg-gray-800 hover:text-blue-400">
+            <span>Applications</span>
+            <i class="fas fa-chevron-down text-xs"></i>
+          </button>
+          <div id="apps-submenu" class="hidden ml-4 mt-1 space-y-1">
+            <a href="#" class="block hover:text-blue-400">Overview</a>
+            <a href="#" class="block hover:text-blue-400">Create New</a>
+          </div>
+        </div>
+
+        <button class="block px-3 py-2 rounded hover:bg-gray-800 hover:text-blue-400"
+          [ngClass]="{'text-blue-500 font-bold': activeTab === 'apis'}" (click)="activeTab = 'apis'">APIs</button>
+        <button class="block px-3 py-2 rounded hover:bg-gray-800 hover:text-blue-400"
+          [ngClass]="{'text-blue-500 font-bold': activeTab === 'organizations'}"
+          (click)="activeTab = 'organizations'">Organizations</button>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-6 bg-[#0e1525] text-gray-100 min-h-screen overflow-y-auto "
+      [ngClass]="{'hidden':activeTab !=='dashboard'}">
+      <app-mydashboard #mydashboard></app-mydashboard>
+    </main>
+
+    <main class="flex-1 p-6 bg-[#0e1525] text-gray-100 min-h-screen overflow-y-auto "
+      [ngClass]="{'hidden':activeTab !=='getting-started'}">
+      <app-getting-started #gettingStarted></app-getting-started>
+    </main>
+
+    <main class="flex-1 p-6 bg-[#0e1525] text-gray-100 min-h-screen overflow-y-auto "
+      [ngClass]="{'hidden':activeTab !=='activity'}">
+      <app-activity #activity></app-activity>
+    </main>
+    <main class="flex-1 p-6 bg-[#0e1525] text-gray-100 min-h-screen overflow-y-auto "
+      [ngClass]="{'hidden':activeTab !=='apis'}">
+      <app-apis #apis></app-apis>
+    </main>
+
+    <main class="flex-1 p-6 bg-[#0e1525] text-gray-100 min-h-screen overflow-y-auto "
+      [ngClass]="{'hidden':activeTab !=='organizations'}">
+      <app-organizations #organizations></app-organizations>
+    </main>
+
+    <main class="flex-1 p-6 bg-[#0e1525] text-gray-100 min-h-screen overflow-y-auto "
+      [ngClass]="{'hidden':activeTab !=='profile-dropdown'}">
+      <app-profile-dropdown #profiledropdown></app-profile-dropdown>
+    </main>
+
+     <main class="flex-1 p-6 bg-[#0e1525] text-gray-100 min-h-screen overflow-y-auto "
+      [ngClass]="{'hidden':activeTab !=='signup'}">
+      <app-signup #signup></app-signup>
+    </main>
+
+
+    
+  </div>
+
+  <router-outlet (activate)="onActivate($event)"></router-outlet>

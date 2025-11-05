@@ -1,0 +1,123 @@
+
+<div class="min-h-screen bg-gray-900 text-white p-6">
+    <!-- Top Stats Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <div class="bg-blue-600 p-4 rounded-xl shadow-md">
+            <h3 class="text-2xl font-bold">12</h3>
+            <p class="text-sm text-gray-200">✅ Tasks Completed Today</p>
+        </div>
+        <div class="bg-green-600 p-4 rounded-xl shadow-md">
+            <h3 class="text-2xl font-bold">5h 42m</h3>
+            <p class="text-sm text-gray-200">🕒 Total Hours Active</p>
+        </div>
+        <div class="bg-yellow-600 p-4 rounded-xl shadow-md">
+            <h3 class="text-2xl font-bold">8</h3>
+            <p class="text-sm text-gray-200">🧾 Tasks Created This Week</p>
+        </div>
+        <div class="bg-pink-600 p-4 rounded-xl shadow-md">
+            <h3 class="text-2xl font-bold">87%</h3>
+            <p class="text-sm text-gray-200">🚀 Productivity Score</p>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Left Column -->
+        <div class="lg:col-span-2 space-y-6">
+            <!-- Session Timer -->
+            <div class="bg-gray-800 p-5 rounded-xl flex justify-between items-center">
+                <h2 class="text-lg font-semibold">⏰ Active Session</h2>
+                <p class="text-2xl font-bold text-green-400" id="timer">00:00:00</p>
+            </div>
+
+            <!-- Performance Graph Placeholder -->
+            
+
+            <!-- Notes Section -->
+            <div class="bg-gray-800 p-5 rounded-xl">
+                <h2 class="text-lg font-semibold mb-4">💬 Daily Notes</h2>
+                <textarea placeholder="Write your note..."
+                    class="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
+                <button class="mt-3 bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-md font-semibold">
+                    Add Note
+                </button>
+
+                <ul class="mt-4 space-y-3">
+                    <li class="bg-gray-700 p-3 rounded-md text-sm">
+                        ✅ Completed project integration – 10:30 AM
+                    </li>
+                    <li class="bg-gray-700 p-3 rounded-md text-sm">
+                        🧠 Planned next sprint – 2:00 PM
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Date-wise Activity Timeline -->
+            <div class="bg-gray-800 p-5 rounded-xl">
+                <h2 class="text-lg font-semibold mb-4">📅 Activity Timeline</h2>
+                <div class="border-l-2 border-gray-700 pl-4 space-y-5">
+                    <div>
+                        <p class="font-semibold">Today</p>
+                        <div class="mt-2 space-y-3">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 bg-green-500 rounded-full"></span>
+                                <p>Completed “Study SQL”</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 bg-blue-500 rounded-full"></span>
+                                <p>Added new task “Angular Dashboard UI”</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="font-semibold">Yesterday</p>
+                        <div class="mt-2 space-y-3">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 bg-yellow-500 rounded-full"></span>
+                                <p>Updated “FastAPI Backend”</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 bg-red-500 rounded-full"></span>
+                                <p>Missed “Team Meeting”</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column (Notifications) -->
+        <div class="space-y-6">
+            <div class="bg-gray-800 p-5 rounded-xl">
+                <h2 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-bell text-green-400"></i> Notifications
+                </h2>
+
+                <div class="space-y-3 text-sm">
+                    <div class="flex items-start gap-3 p-3 bg-gray-700 rounded-md">
+                        <span class="text-blue-400 text-lg">🔔</span>
+                        <div>
+                            <p class="font-medium">New Task Assigned</p>
+                            <p class="text-gray-400">"Design Landing Page"</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3 p-3 bg-gray-700 rounded-md">
+                        <span class="text-green-400 text-lg">✅</span>
+                        <div>
+                            <p class="font-medium">Task Completed</p>
+                            <p class="text-gray-400">"Update Dashboard Layout"</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3 p-3 bg-gray-700 rounded-md">
+                        <span class="text-yellow-400 text-lg">⚠️</span>
+                        <div>
+                            <p class="font-medium">Deadline Approaching</p>
+                            <p class="text-gray-400">"Fix API endpoint"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

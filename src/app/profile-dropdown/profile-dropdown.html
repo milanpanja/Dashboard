@@ -1,0 +1,83 @@
+<div class="flex-1 p-6 bg-[#0e1525] text-gray-100 min-h-screen overflow-y-auto">
+  <!-- PROFILE VIEW -->
+  <div *ngIf="!isEditing" class="bg-[#1a2236] p-6 rounded-xl shadow-lg w-full max-w-3xl mx-auto">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-xl font-semibold">Your Profile</h2>
+      <button (click)="toggleEdit()" class="bg-blue-600 text-white px-3 py-1 rounded-lg hover:bg-blue-700">
+        Edit
+      </button>
+    </div>
+
+    <div class="flex items-center space-x-4">
+      <img [src]="user.image || '/images/img2.jpg'" alt="Profile"
+        class="w-16 h-16 rounded-full border border-gray-600" />
+      <div>
+        <p><strong>Name:</strong> {{ user.name }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Nickname:</strong> {{ user.nickname }}</p>
+        <p><strong>Provider:</strong> {{ user.provider }}</p>
+        <p><strong>Tenant:</strong> {{ user.tenant }}</p>
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <h3 class="font-semibold mb-2">Social Media Links</h3>
+      <ul class="space-y-2">
+        <li *ngFor="let social of socials">
+          <a [href]="social.url" target="_blank"
+            class="flex items-center justify-between bg-[#0e1525] px-3 py-2 rounded-lg hover:bg-[#141c2b]">
+            {{ social.name }}
+            <i [class]="social.icon"></i>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- EDIT FORM VIEW -->
+  <div *ngIf="isEditing" class="bg-[#1a2236] p-6 rounded-xl shadow-lg w-full max-w-3xl mx-auto">
+    <h2 class="text-xl font-semibold mb-4">Edit Profile</h2>
+
+    <form (ngSubmit)="saveProfile()" class="space-y-4">
+      <div>
+        <label class="block mb-1">Name</label>
+        <input [(ngModel)]="user.name" name="name"
+          class="w-full bg-[#0e1525] border border-gray-600 rounded-lg p-2 text-white" />
+      </div>
+
+      <div>
+        <label class="block mb-1">Email</label>
+        <input [(ngModel)]="user.email" name="email"
+          class="w-full bg-[#0e1525] border border-gray-600 rounded-lg p-2 text-white" />
+      </div>
+
+      <div>
+        <label class="block mb-1">Nickname</label>
+        <input [(ngModel)]="user.nickname" name="nickname"
+          class="w-full bg-[#0e1525] border border-gray-600 rounded-lg p-2 text-white" />
+      </div>
+
+      <div>
+        <label class="block mb-1">Provider</label>
+        <input [(ngModel)]="user.provider" name="provider"
+          class="w-full bg-[#0e1525] border border-gray-600 rounded-lg p-2 text-white" />
+      </div>
+
+      <div>
+        <label class="block mb-1">Tenant</label>
+        <input [(ngModel)]="user.tenant" name="tenant"
+          class="w-full bg-[#0e1525] border border-gray-600 rounded-lg p-2 text-white" />
+      </div>
+
+      <div class="flex justify-end space-x-3">
+        <button type="button" (click)="cancelEdit()"
+          class="bg-gray-600 text-white px-3 py-2 rounded-lg hover:bg-gray-700">
+          Cancel
+        </button>
+        <button type="submit" class="bg-green-600 text-white px-3 py-2 rounded-lg hover:bg-green-700">
+          Save
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
